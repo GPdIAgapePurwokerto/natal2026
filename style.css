@@ -237,7 +237,7 @@ body {
 
 /* ===== Layar HP (letakkan PALING BAWAH file) ===== */
 @media (max-width: 600px) {
-  .cover-box h1 { font-size: 1.8rem; }
+  .cover-box h1 { font-size: 1.3rem; }
   .hero .big { font-size: 1.5rem; }
 
   /* Ukuran menyesuaikan lebar layar supaya "Glory to Glory" selalu satu baris.
