@@ -5,7 +5,7 @@ const DATA = {
   tahun: 2026,
   tema: '"Glory to Glory"',
   tanggalISO: '2026-12-25T18:00:00+07:00', // format: TAHUN-BULAN-TANGGALTJAM:MENIT:DETIK+07:00 (jam 24 format, WIB)
-  tanggalTeks: 'Jumat, 25 Desember 2026',
+  tanggalTeks: 'Jumat, 20 Desember 2026',
   waktuTeks: '18.00 WIB - selesai',
   tempat: 'GPdI Agape Purwokerto,  Jl. Raya Gunung Tugel RT 02 RW 06, Desa Kedungrandu, Kecamatan Patikraja, Kabupaten Banyumas',
   linkMaps: 'https://maps.app.goo.gl/GDah51ZpWUZ8Xo3r5',
