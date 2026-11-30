@@ -10,7 +10,8 @@ const DATA = {
   tempat: 'GPdI Agape Purwokerto, Klenteng, Kedungrandu, Patikraja, Banyumas Regency, Central Java 53171',
   linkMaps: 'https://maps.app.goo.gl/GDah51ZpWUZ8Xo3r5',
   penyelenggara: 'Keluarga Besar GPdI Agape Purwokerto',
-  instagram: 'gpdiagapepurwokerto' // isi username saja, tanpa @ (kosongkan '' kalau tidak mau ditampilkan)
+  instagram: 'gpdiagapepurwokerto', // isi username saja, tanpa @ (kosongkan '' kalau tidak mau ditampilkan)
+  youtubeId: 'tamy_K2jmW0'
 };
 
 // ============================================
@@ -49,6 +50,7 @@ $('btnBuka').addEventListener('click', () => {
   $('cover').classList.add('keluar');
   $('isi').classList.remove('hidden');
   window.scrollTo(0, 0);
+  mintaPutarMusik();
   setTimeout(() => ($('cover').style.display = 'none'), 900);
   setTimeout(munculkanKartu, 300);
 });
@@ -66,6 +68,63 @@ function munculkanKartu() {
   }, { threshold: 0.15 });
   kartu.forEach((k) => obs.observe(k));
 }
+
+// ============================================
+// PEMUTAR MUSIK
+// ============================================
+let youtubePlayer = null;
+
+function muatYoutubeApi() {
+  if (window.YT && window.YT.Player) {
+    buatYoutubePlayer();
+  } else if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+}
+
+window.onYouTubeIframeAPIReady = function () {
+  buatYoutubePlayer();
+};
+
+function buatYoutubePlayer() {
+  if (youtubePlayer) return;
+
+  youtubePlayer = new YT.Player('music-player', {
+    height: '1',
+    width: '1',
+    videoId: DATA.youtubeId,
+    playerVars: {
+      autoplay: 1,
+      controls: 0,
+      rel: 0,
+      modestbranding: 1,
+      playsinline: 1
+    },
+    events: {
+      onReady: (event) => {
+        event.target.setVolume(70);
+        event.target.playVideo();
+      },
+      onStateChange: (event) => {
+        if (event.data === YT.PlayerState.ENDED) {
+          event.target.seekTo(0);
+          event.target.playVideo();
+        }
+      }
+    }
+  });
+}
+
+function mintaPutarMusik() {
+  muatYoutubeApi();
+  if (youtubePlayer && typeof youtubePlayer.playVideo === 'function') {
+    youtubePlayer.playVideo();
+  }
+}
+
+muatYoutubeApi();
 
 // ============================================
 // HITUNG MUNDUR

@@ -220,6 +220,16 @@ body {
 .footer { text-align: center; margin-top: 40px; }
 .footer .salam { font-size: 1.5rem; color: var(--emas); margin-bottom: 6px; }
 
+#music-player {
+  position: fixed;
+  left: -1000px;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 @keyframes kilau {
   from { transform: scale(1); filter: drop-shadow(0 0 4px var(--emas)); }
   to   { transform: scale(1.15); filter: drop-shadow(0 0 16px var(--emas)); }
