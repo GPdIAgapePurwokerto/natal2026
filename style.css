@@ -235,14 +235,14 @@ body {
   padding: 3px 0 2px;
   background: #d94b45;
   color: #fff;
-  font-size: .55rem;
+  font-size: 40rem;
   font-weight: 700;
 }
 .calendar-icon-day {
   display: grid;
   flex: 1;
   place-items: center;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
