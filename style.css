@@ -219,8 +219,8 @@ body {
 .calendar-icon {
   display: inline-flex;
   flex-direction: column;
-  width: 36px;
-  height: 38px;
+  width: 26px;
+  height: 28px;
   margin-right: 4px;
   overflow: hidden;
   border-radius: 4px;
